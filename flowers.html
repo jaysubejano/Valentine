@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end; /* keep flowers at bottom */
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+  background: radial-gradient(circle at top, #2b0033, #000);
+}
+h1{
+  font-size: 70px;
+}
+/* Title */
+.title{
+  position:absolute;
+  top:40px;
+  font-size:40px;
+  color:#fff;
+  text-align:center;
+  width:100%;
+  text-shadow:0 0 15px #ff00ff,0 0 30px #ff66ff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #ff00ff; }
+  to{ text-shadow:0 0 30px #ff66ff,0 0 50px #ff99ff; }
+}
+
+/* Wrapper for all flowers */
+#flowers-container{
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  align-items:flex-end; /* keep stems at bottom */
+  width:100%;
+  padding-bottom:20px; /* space from bottom */
+}
+
+/* Flower */
+.flower{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:sway 4s ease-in-out infinite;
+}
+
+@keyframes sway{
+  0%,100%{ transform:rotate(-4deg); }
+  50%{ transform:rotate(4deg); }
+}
+
+/* Flower head */
+.flower-head{
+  position:relative;
+  width:120px;
+  height:120px;
+}
+
+/* Petals */
+.petal{
+  position:absolute;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  box-shadow:0 0 15px;
+}
+
+.petal:nth-child(1){ top:25px; left:-10px; }
+.petal:nth-child(2){ top:25px; right:-10px; }
+.petal:nth-child(3){ top:-10px; left:25px; }
+.petal:nth-child(4){ bottom:-10px; left:25px; }
+.petal:nth-child(5){ top:25px; left:25px; }
+
+/* Center */
+.center{
+  position:absolute;
+  top:35px;
+  left:35px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:radial-gradient(circle,#ffff66,#ffcc00);
+  box-shadow:0 0 15px #ffff66;
+  z-index:2;
+}
+
+/* Stem */
+.stem{
+  width:5px;
+  height:140px;
+  background:linear-gradient(to top,#0f0,#0a0);
+  border-radius:3px;
+  position:relative;
+}
+
+/* Leaves */
+.leaf{
+  position:absolute;
+  width:60px;
+  height:35px;
+  background:linear-gradient(to right,#00cc44,#006600);
+  border-radius:100px 0;
+  top:60px;
+}
+
+.leaf.left{
+  left:-55px;
+  transform:rotate(-30deg);
+}
+
+.leaf.right{
+  right:-55px;
+  transform:rotate(30deg) scaleX(-1);
+}
+
+/* Sparkles */
+.sparkle{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  animation: floatUp linear infinite;
+}
+
+/* Background Color Lights */
+.light{
+  position:absolute;
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:0.6;
+  animation: floatLight 10s infinite alternate ease-in-out;
+  z-index:-1;
+}
+
+@keyframes floatLight{
+  0%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(100px,-80px) scale(1.2); }
+  100%{ transform:translate(-80px,60px) scale(1); }
+}
+
+@keyframes floatUp{
+  0%{ transform:translateY(100vh); opacity:0; }
+  50%{ opacity:1; }
+  100%{ transform:translateY(-10vh); opacity:0; }
+}
+
+/* Tiny Floating Flowers Animation */
+@keyframes floatTiny{
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+  10% { opacity:1; }
+  50% { transform: translateY(-100px) translateX(50px) rotate(180deg); }
+  100% { transform: translateY(-200px) translateX(-50px) rotate(360deg); opacity:0; }
+}
+
+/* ===================== */
+/* MOBILE RESPONSIVE 📱  */
+@media (max-width: 600px){
+
+  .title{
+    font-size:26px;
+    top:20px;
+  }
+
+  #flowers-container{
+    gap:20px;
+    padding-bottom:10px;
+  }
+
+  .flower-head{
+    width:80px;
+    height:80px;
+  }
+
+  .petal{
+    width:45px;
+    height:45px;
+  }
+
+  .petal:nth-child(1){ top:18px; left:-8px; }
+  .petal:nth-child(2){ top:18px; right:-8px; }
+  .petal:nth-child(3){ top:-8px; left:18px; }
+  .petal:nth-child(4){ bottom:-8px; left:18px; }
+  .petal:nth-child(5){ top:18px; left:18px; }
+
+  .center{
+    top:25px;
+    left:25px;
+    width:30px;
+    height:30px;
+  }
+
+  .stem{
+    height:100px;
+  }
+
+  .leaf{
+    width:40px;
+    height:25px;
+    top:40px;
+  }
+
+  .leaf.left{
+    left:-35px;
+  }
+
+  .leaf.right{
+    right:-35px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="title"><h1>HAPPY VALENTINE'S 💖</h1></div>
+
+<!-- Flowers Container -->
+<div id="flowers-container">
+
+  <!-- Pink Flower -->
+  <div class="flower">
+    <div class="flower-head">
+      <div class="petal" style="background:radial-gradient(circle,#ff66cc,#cc00cc); box-shadow:0 0 15px #ff66cc;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#ff66cc,#cc00cc); box-shadow:0 0 15px #ff66cc;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#ff66cc,#cc00cc); box-shadow:0 0 15px #ff66cc;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#ff66cc,#cc00cc); box-shadow:0 0 15px #ff66cc;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#ff66cc,#cc00cc); box-shadow:0 0 15px #ff66cc;"></div>
+      <div class="center"></div>
+    </div>
+    <div class="stem">
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+    </div>
+  </div>
+
+  <!-- Red Flower -->
+  <div class="flower">
+    <div class="flower-head">
+      <div class="petal" style="background:radial-gradient(circle,#ff4d4d,#cc0000); box-shadow:0 0 15px #ff4d4d;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#ff4d4d,#cc0000); box-shadow:0 0 15px #ff4d4d;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#ff4d4d,#cc0000); box-shadow:0 0 15px #ff4d4d;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#ff4d4d,#cc0000); box-shadow:0 0 15px #ff4d4d;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#ff4d4d,#cc0000); box-shadow:0 0 15px #ff4d4d;"></div>
+      <div class="center"></div>
+    </div>
+    <div class="stem">
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+    </div>
+  </div>
+
+  <!-- Purple Flower -->
+  <div class="flower">
+    <div class="flower-head">
+      <div class="petal" style="background:radial-gradient(circle,#cc66ff,#6600cc); box-shadow:0 0 15px #cc66ff;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#cc66ff,#6600cc); box-shadow:0 0 15px #cc66ff;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#cc66ff,#6600cc); box-shadow:0 0 15px #cc66ff;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#cc66ff,#6600cc); box-shadow:0 0 15px #cc66ff;"></div>
+      <div class="petal" style="background:radial-gradient(circle,#cc66ff,#6600cc); box-shadow:0 0 15px #cc66ff;"></div>
+      <div class="center"></div>
+    </div>
+    <div class="stem">
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== Sparkles ====================
+function createSparkle(){
+  const sp = document.createElement("div");
+  sp.classList.add("sparkle");
+  sp.style.left = Math.random() * window.innerWidth + "px";
+  sp.style.animationDuration = 3 + Math.random() * 3 + "s";
+  document.body.appendChild(sp);
+  setTimeout(() => sp.remove(), 6000);
+}
+setInterval(createSparkle, 200);
+
+// ==================== Background Lights ====================
+function createLight(color){
+  const light = document.createElement("div");
+  light.classList.add("light");
+  light.style.background = color;
+  light.style.top = Math.random() * window.innerHeight + "px";
+  light.style.left = Math.random() * window.innerWidth + "px";
+  document.body.appendChild(light);
+}
+["pink","purple","red","blue","orange"].forEach(createLight);
+
+// ==================== Tiny Floating Flowers ====================
+function createTinyFlower(){
+  const flower = document.createElement("div");
+  flower.classList.add("flower");
+  flower.style.position = "absolute";
+  flower.style.width = "30px";
+  flower.style.height = "30px";
+  flower.style.top = Math.random() * window.innerHeight + "px";
+  flower.style.left = Math.random() * window.innerWidth + "px";
+  flower.style.animation = `floatTiny ${5 + Math.random()*5}s linear infinite`;
+
+  // Petals
+  for(let i=0;i<5;i++){
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.width = "12px";
+    petal.style.height = "12px";
+    petal.style.background = "radial-gradient(circle,#ff66cc,#cc00cc)";
+    petal.style.boxShadow = "0 0 5px #ff66cc";
+    petal.style.position = "absolute";
+    if(i==0) petal.style.top="5px", petal.style.left="-3px";
+    if(i==1) petal.style.top="5px", petal.style.right="-3px";
+    if(i==2) petal.style.top="-3px", petal.style.left="5px";
+    if(i==3) petal.style.bottom="-3px", petal.style.left="5px";
+    if(i==4) petal.style.top="5px", petal.style.left="5px";
+    flower.appendChild(petal);
+  }
+
+  // Center
+  const center = document.createElement("div");
+  center.classList.add("center");
+  center.style.width="8px";
+  center.style.height="8px";
+  center.style.top="5px";
+  center.style.left="5px";
+  center.style.background="yellow";
+  center.style.boxShadow="0 0 5px yellow";
+  flower.appendChild(center);
+
+  document.body.appendChild(flower);
+
+  setTimeout(()=>flower.remove(),12000);
+}
+setInterval(createTinyFlower, 1000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yay! You said YES 💖</title>
+    <style>
+        body {
+            background-color: #ffe6f0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .top-image {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        #message {
+            font-size: 24px;
+            color: #ff1a75;
+            background: #ffd6e8;
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 4px 12px rgba(255, 77, 109, 0.5);
+            min-height: 50px;
+            display: inline-block;
+            margin-top: 10px;
+            transition: transform 0.3s ease;
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4d6d;
+            animation: floatUp linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            50% { transform: translate(20px, -150px) scale(1.2); opacity: 0.8; }
+            100% { transform: translate(-20px, -300px) scale(0.8); opacity: 0; }
+        }
+
+        #flowerBtn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 22px;
+            color: white;
+            background: linear-gradient(45deg, #ff4d6d, #ffb3c6, #ff80aa);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255,77,109,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #flowerBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(255,77,109,0.7);
+        }
+    </style>
+</head>
+<body>
+
+<img class="top-image" src="catcat.gif" alt="Valentine Heart">
+
+<h1>Yay!! I knew you'd say yes 😍💘</h1>
+<div id="message"></div>
+
+<button id="flowerBtn" onclick="goToFlowers()">Click Here 🌸</button>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        const size = 20 + Math.random() * 40;
+        heart.style.fontSize = size + 'px';
+        const duration = 3 + Math.random() * 3;
+        heart.style.animationDuration = duration + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000);
+    }
+    setInterval(createHeart, 200);
+
+
+    const messages = [
+        "I'm so happy you said yes! 💖",
+        "You just made my day! ❤️",
+        "You're the best valentine ever! 🌹",
+        "My heart is dancing! 💃💘",
+        "Forever grateful for you! 💞"
+    ];
+
+    let index = 0;
+    const messageDiv = document.getElementById('message');
+
+    function showMessage() {
+        messageDiv.innerText = messages[index];
+        index = (index + 1) % messages.length;
+        messageDiv.style.animation = 'none';
+        messageDiv.offsetHeight;
+        messageDiv.style.animation = 'pop 0.5s ease';
+    }
+
+    showMessage();
+    setInterval(showMessage, 2500);
+
+    function goToFlowers() {
+        window.location.href = "flowers.html"
+    }
+</script>
+
+</body>
+</html>

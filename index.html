@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <p>Share this link with friends: 
+   <a href="https://github.com/jaysubejano/Valentine.git" target="_blank">Click Here!</a>
+</p>
+
+    <title>Be My Valentine 💖</title>
+    <style>
+        body {
+            background-color: #ffe6f0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .top-image {
+            width: 150px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        h1 { font-size: 40px; color: #d6336c; margin-top: 20px; }
+        h5 { font-size: 14px; color: #d6336c; margin-top: 0px; }
+        h2 { font-size: 18px; color: #d6336c; margin-top: 0px; }
+
+        .button-container { margin-top: 30px; height: 100px; }
+
+        button {
+            padding: 15px 40px;
+            font-size: 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 15px;
+            transition: transform 0.3s ease;
+            transform-origin: center;
+        }
+
+        #yesBtn { background: #ff4d6d; color: white; }
+        #noBtn { background: #6c757d; color: white; }
+
+        #message {
+            margin-top: 20px;
+            font-size: 22px;
+            color: #ff1a75;
+            min-height: 40px;
+            background: #ffd6e8;
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.5);
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4d6d;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { transform: translateY(-150px) scale(1.2); opacity: 0.8; }
+            100% { transform: translateY(-300px) scale(0.8); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<img class="top-image" src="cat.jpg" alt="Valentine Heart">
+
+<h1>Will You Be My Valentine? 💖</h1>
+<h5>Please say yes...</h5>
+
+<div class="button-container">
+    <button id="yesBtn" onclick="yesClicked()">YES 💕</button>
+    <button id="noBtn" onclick="noClicked()">NO 😅</button>
+</div>
+
+<h2 id="hint">Try clicking no 😞</h2>
+<div id="message"></div>
+
+<script>
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 500);
+
+    function yesClicked() {
+        window.location.href = "yes-page.html";
+    }
+
+
+    function noClicked() {
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+
+        let currentScale = yesBtn.style.transform.match(/scale\(([\d.]+)\)/);
+        currentScale = currentScale ? parseFloat(currentScale[1]) : 1;
+        let newScale = currentScale + 0.2;
+        yesBtn.style.transform = `scale(${newScale})`;
+
+        let noScale = noBtn.style.transform.match(/scale\(([\d.]+)\)/);
+        noScale = noScale ? parseFloat(noScale[1]) : 1;
+        let newNoScale = Math.max(noScale - 0.1, 0.5);
+        noBtn.style.transform = `scale(${newNoScale})`;
+
+        const messageDiv = document.getElementById("message");
+        messageDiv.innerText = "Oops! Looks like YES is getting bigger 😍";
+
+        messageDiv.style.animation = 'none';
+        messageDiv.offsetHeight;
+        messageDiv.style.animation = 'pop 0.5s ease';
+    }
+</script>
+
+</body>
+</html>
